@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💖 Rejection Not Available 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:linear-gradient(180deg,#ffd1e6,#fff);overflow-x:hidden}
+#loader{position:fixed;inset:0;background:#ff4f8b;color:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;font-size:2rem}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.card{background:rgba(255,255,255,.6);backdrop-filter:blur(12px);padding:24px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-width:850px}
+h1,h2{color:#ff2f6d}
+.slider{width:min(92vw,420px)}
+.slide{display:none;width:100%;border-radius:24px}
+.active{display:block}
+.btn{padding:14px 30px;border:none;border-radius:40px;font-size:18px;cursor:pointer}
+.yes{background:#ff2f6d;color:#fff}
+.no{position:absolute;background:#fff;border:2px solid #ff2f6d;color:#ff2f6d}
+#area{position:relative;width:340px;height:220px}
+#success{display:none}
+</style>
+</head>
+<body>
+<div id="loader">Loading something special... ❤️</div>
+
+<section>
+<div class="card">
+<h1>💖 Rejection Not Available 💖</h1>
+<h2 id="typing"></h2>
+<p>Made with love by Atharva</p>
+</div>
+</section>
+
+<section>
+<div class="slider">
+<img src="photo1.jpg" class="slide active">
+<img src="photo2.jpg" class="slide">
+</div>
+</section>
+
+<section>
+<h1>Will you be my girlfriend? 💕</h1>
+<div id="area">
+<button class="btn yes" onclick="yesLove()">❤️ Yes</button>
+<button class="btn no" id="no">🙈 No</button>
+</div>
+</section>
+
+<section id="success">
+<h1>🎉 Yay Praniti! 🎉</h1>
+<h2>You made me the happiest person alive! 🥰</h2>
+</section>
+
+<section>
+<div class="card" style="text-align:left">
+<h2>💌 A Letter For You</h2>
+<p>
+Dear Praniti,<br><br>
+Jab se tum meri life mein aayi ho, bahut si cheezein aur bhi khoobsurat lagne lagi hain.
+Tumhari smile mera favourite view hai aur tumhari khushi meri favourite feeling.
+Har chhoti si baat, har yaad aur har conversation mere liye special hai.
+Main perfect nahi hoon, lekin tumhari respect, care aur support hamesha karunga.
+Thank you for being you. ❤️<br><br>
+Will you be mine forever?<br><br>
+— Atharva
+</p>
+</div>
+</section>
+
+<script>
+setTimeout(()=>document.getElementById('loader').style.display='none',2200);
+
+const txt="Hi Praniti, I made something special for you... ❤️";
+let i=0;
+function type(){
+ if(i<txt.length){document.getElementById('typing').textContent+=txt.charAt(i++);setTimeout(type,55);}
+}
+type();
+
+let s=0;const slides=document.querySelectorAll('.slide');
+setInterval(()=>{slides[s].classList.remove('active');s=(s+1)%slides.length;slides[s].classList.add('active');},2500);
+
+const no=document.getElementById('no');
+function move(){no.style.left=Math.random()*230+'px';no.style.top=Math.random()*150+'px';}
+no.addEventListener('mouseover',move);
+no.addEventListener('touchstart',move);
+
+function yesLove(){
+ document.getElementById('success').style.display='flex';
+ document.getElementById('success').scrollIntoView({behavior:'smooth'});
+ for(let k=0;k<180;k++){
+  let e=document.createElement('div');
+  e.innerHTML=Math.random()>0.5?'🎉':'❤️';
+  e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-20px';
+  e.style.fontSize='24px';document.body.appendChild(e);
+  setTimeout(()=>{e.style.transition='4s linear';e.style.transform='translateY(110vh) rotate(720deg)'},20);
+ }
+}
+
+setInterval(()=>{
+ let h=document.createElement('div');
+ h.innerHTML='💖';
+ h.style.position='fixed';
+ h.style.left=Math.random()*100+'vw';
+ h.style.top='-20px';
+ h.style.pointerEvents='none';
+ h.style.transition='6s linear';
+ document.body.appendChild(h);
+ setTimeout(()=>h.style.transform='translateY(110vh)',20);
+ setTimeout(()=>h.remove(),6500);
+},600);
+</script>
+</body>
+</html>
